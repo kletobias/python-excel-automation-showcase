@@ -1,0 +1,31 @@
+defaults:
+  - one_time_exports: '2025-08-18'
+  - _self_
+
+base_directory: "/Users/tobias/.local/chat-exports"
+dynamic_variables:
+  verbose: false
+  zip_source_fp: ${static_variables.zip_download_dir.path}/${one_time_exports.zip_file_name}
+  markdown_chat_export_by_conversation_dir:
+    path: "${base_directory}/outputs/markdown-chat-export-by-conversation/${one_time_exports.export_name}"
+    mkdir: true
+  output_unzipped:
+    path: "${base_directory}/data/zip-file-contents-openai/${one_time_exports.export_name}"
+    mkdir: true
+    rm_contents_after_validation: false
+  zip_file_name: ${one_time_exports.zip_file_name}
+  zip_file_renamed: "${one_time_exports.export_name}_data.zip"
+
+static_variables:
+  zip_download_dir:
+    path: "${base_directory}/data/zip-files-openai"
+    mkdir: false
+    rm_contents_after_validation: true
+
+previous_exports:
+  mv:
+    src: "${base_directory}/outputs/markdown-chat-export-by-conversation" # Needs nested directory name of previous export to archive.
+    dst: "${base_directory}/outputs/markdown-chat-export-by-conversation/archived_exports" # Needs nested directory name of previous export to archive.
+  zip-file-contents-openai:
+    path: "${base_directory}/data/zip-file-contents-openai" # Needs nested directory name of previous export to archive.
+    rm_contents_after_validation: true

@@ -1,0 +1,83 @@
+# News Digest Automation Configuration
+companies:
+  # List of companies to track
+  tracked_companies:
+    - name: "Investment Firm Alpha"
+      keywords: ["investment", "private equity", "portfolio"]
+      sources:
+        - "https://feeds.feedburner.com/TechCrunch"
+        - "https://rss.cnn.com/rss/cnn_topstories.rss"
+    
+    - name: "Microsoft"
+      keywords: ["Microsoft", "Azure", "Office 365", "Teams"]
+      sources:
+        - "https://feeds.feedburner.com/TechCrunch"
+        - "https://blogs.microsoft.com/feed/"
+    
+    - name: "Google"
+      keywords: ["Google", "Alphabet", "Android", "Chrome", "YouTube"]
+      sources:
+        - "https://feeds.feedburner.com/TechCrunch"
+        - "https://blog.google/rss/"
+
+output_settings:
+  # Output file configuration
+  excel_file: "output-samples/weekly_digest_{date}.xlsx"
+  
+  # Email settings (if enabled)
+  send_email: false
+  email_recipients:
+    - "example@company.com"
+
+processing:
+  # Number of days to look back for news
+  lookback_days: 7
+  
+  # Maximum articles per company
+  max_articles_per_company: 10
+  
+  # Minimum relevance score (0.0 to 1.0)
+  min_relevance_score: 0.3
+  
+  # Enable detailed logging
+  verbose: true
+
+scheduling:
+  # When to run the digest (for automation)
+  schedule_day: "monday"  # monday, tuesday, etc.
+  schedule_time: "09:00"
+  
+  # Enable automatic scheduling
+  auto_schedule: false
+
+news_sources:
+  # Default RSS feeds to check
+  default_feeds:
+    - url: "https://feeds.feedburner.com/TechCrunch"
+      name: "TechCrunch"
+      weight: 1.0
+    
+    - url: "https://rss.cnn.com/rss/cnn_topstories.rss" 
+      name: "CNN Tech"
+      weight: 0.8
+    
+    - url: "https://feeds.reuters.com/reuters/technologyNews"
+      name: "Reuters Tech"
+      weight: 0.9
+
+filtering:
+  # Keywords to boost relevance
+  boost_keywords:
+    - "acquisition"
+    - "merger"  
+    - "partnership"
+    - "funding"
+    - "IPO"
+    - "product launch"
+    - "earnings"
+  
+  # Keywords to reduce relevance
+  exclude_keywords:
+    - "spam"
+    - "advertisement"
+    - "sponsored"

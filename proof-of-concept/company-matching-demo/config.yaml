@@ -1,0 +1,53 @@
+# Company Matching Configuration
+input_files:
+  dataset_1: "sample-data/companies_dataset_1.xlsx"
+  dataset_2: "sample-data/companies_dataset_2.xlsx"
+
+output_files:
+  matched_companies: "output/matched_companies.xlsx"
+  unmatched_companies: "output/unmatched_companies.xlsx"
+  matching_report: "output/matching_report.xlsx"
+
+matching_rules:
+  # Similarity threshold for company name matching (0.0 to 1.0)
+  similarity_threshold: 0.85
+  
+  # Fields to use for matching
+  matching_fields:
+    - "company_name"
+    - "website"
+    - "email_domain"
+  
+  # Weights for different matching criteria
+  field_weights:
+    company_name: 0.6
+    website: 0.3
+    email_domain: 0.1
+
+processing:
+  # Maximum number of companies to process (for testing)
+  max_records: null  # null = process all
+  
+  # Batch size for processing
+  batch_size: 1000
+  
+  # Enable detailed logging
+  verbose: true
+
+data_cleaning:
+  # Remove common company suffixes for better matching
+  normalize_company_names: true
+  
+  # List of suffixes to remove
+  company_suffixes:
+    - "Inc"
+    - "Inc."
+    - "LLC"
+    - "Ltd"
+    - "Ltd."
+    - "Corporation"
+    - "Corp"
+    - "Corp."
+    - "Company"
+    - "Co"
+    - "Co."
